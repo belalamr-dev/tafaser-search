@@ -1,0 +1,21 @@
+/* Adjustments on top of style.css and wow.css for Arabic, right-to-left, single-page use */
+@view-transition{navigation:none}
+[hidden]{display:none!important}
+body{line-height:1.9}
+h1{letter-spacing:0;line-height:1.5}
+.home .ch{margin-inline-end:.05em}
+.corner{display:none}
+.home .corner{display:block;top:0}
+@media(max-width:1100px){.home .corner{display:none}}
+.theme{inset-inline-end:1rem}
+.opts+.opts{margin-top:.5rem}
+.aya{font-size:1.2rem;margin:.4rem 0;line-height:2.2}
+.text .aya{font-size:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+.progress{inset:0 0 auto auto}
+.stack i{transform-origin:right}
+.plot i{transform-origin:right;border-radius:6px 0 0 6px}
+.rail{max-height:90vh;grid-auto-rows:minmax(2px,9px)}
+.rail button{height:auto;min-height:0}
+.bar.busy{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--blue),var(--mark),var(--line),var(--blue)) border-box;animation:beam 1s linear infinite}
+nav.back{margin:0 0 .5rem}
+@media(max-width:600px){main{padding-top:3.2rem}.home header{padding-top:6vh}}

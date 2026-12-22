@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُفسِّر · البحث في تفاسير القرآن</title>
+<meta name="description" content="محرك بحث تفاسير القرآن الكريم: الميسر والسعدي وابن كثير">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tafaser-search.vercel.app/">
+<meta property="og:title" content="Tafaser · تفاسير القرآن">
+<meta property="og:description" content="محرك بحث تفاسير القرآن الكريم: الميسر والسعدي وابن كثير">
+<meta property="og:image" content="https://tafaser-search.vercel.app/og.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<link rel="stylesheet" href="wow.css">
+<link rel="stylesheet" href="rtl.css">
+<script defer src="wow.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="home">
+<main>
+<header>
+  <h1><a href="./" data-nav style="color:inherit" aria-label="مُفسِّر: البحث في تفاسير القرآن"><span class="ch" style="--i:0">مُفسِّر:</span> <span class="ch" style="--i:4">البحث</span> <span class="ch" style="--i:8">في</span> <mark><span class="ch" style="--i:12">تفاسير</span></mark> <span class="ch" style="--i:16">القرآن</span></a></h1>
+  <div class="soft" id="stats">الميسر والسعدي وابن كثير</div>
+</header>
+<form>
+  <div class="bar">
+    <input name="q" placeholder="ابحث في التفاسير" aria-label="بحث" dir="auto" autocomplete="off" autofocus>
+    <button>بحث</button>
+    <svg class="corner l" viewBox="0 0 120 60" aria-hidden="true"><path d="M120 0H20Q0 0 0 20V60"/></svg>
+    <svg class="corner r" viewBox="0 0 120 60" aria-hidden="true"><path d="M120 0H20Q0 0 0 20V60"/></svg>
+  </div>
+  <div class="opts">
+    <label><input type="radio" name="mode" value="bm25" checked><span>BM25</span></label>
+    <label><input type="radio" name="mode" value="tfidf"><span>TF-IDF + cosine</span></label>
+    <label><input type="radio" name="mode" value="boolean"><span>Boolean</span></label>
+    <label class="soft">أعلى <input type="number" name="top" value="10" min="1" max="100"></label>
+  </div>
+  <div class="opts">
+    <label><input type="radio" name="ed" value="" checked><span>كل التفاسير</span></label>
+    <label><input type="radio" name="ed" value="0"><span>الميسر</span></label>
+    <label><input type="radio" name="ed" value="1"><span>السعدي</span></label>
+    <label><input type="radio" name="ed" value="2"><span>ابن كثير</span></label>
+  </div>
+  <small id="hint" hidden>استخدم AND و OR و AND NOT، مثال: <bdi dir="rtl">الصيام AND NOT رمضان</bdi></small>
+</form>
+<div id="out" aria-live="polite"></div>
+</main>
+</body>
+</html>
