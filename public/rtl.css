@@ -19,3 +19,17 @@ h1{letter-spacing:0;line-height:1.5}
 .bar.busy{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--blue),var(--mark),var(--line),var(--blue)) border-box;animation:beam 1s linear infinite}
 nav.back{margin:0 0 .5rem}
 @media(max-width:600px){main{padding-top:3.2rem}.home header{padding-top:6vh}}
+/* narrow screens: the theme menu scrolls away instead of covering the sticky search button */
+@media(max-width:1000px){.theme{position:absolute}}
+/* loading: appears only if a search takes longer than 150ms */
+.loader{animation:appear .25s .15s both}
+.loader p{text-align:center;color:var(--soft)}
+.loader article{pointer-events:none}
+.loader i{display:block;height:.9rem;margin:.7rem 0;border-radius:6px;background:linear-gradient(90deg,var(--line) 30%,color-mix(in srgb,var(--blue) 30%,var(--line)) 50%,var(--line) 70%) 0 0/300% 100%;animation:shimmer 1.2s linear infinite}
+.loader i:first-child{width:45%}.loader i:last-child{width:70%}
+.loader~#out{opacity:.35;transition:opacity .25s .15s}
+.bar.busy button{position:relative;color:transparent}
+.bar.busy button::after{content:"";position:absolute;inset:0;margin:auto;width:1.1rem;height:1.1rem;border:3px solid var(--bg);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes appear{from{opacity:0}}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes spin{to{rotate:360deg}}

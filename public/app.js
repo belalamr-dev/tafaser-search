@@ -142,6 +142,9 @@ async function show({scroll=0}={}){
   const s={q:(u.get('q')||'').trim(),mode:['tfidf','boolean'].includes(u.get('mode'))?u.get('mode'):'bm25',
     ed:['0','1','2'].includes(u.get('ed'))?u.get('ed'):'',top:Math.max(1,Math.min(parseInt(u.get('top'))||10,100))};
   fill(s);bar.classList.add('busy');
+  $('.loader')?.remove();
+  const card='<article><i></i><i></i><i></i></article>';
+  out.insertAdjacentHTML('beforebegin',`<div class="loader" role="status"><p>${s.q&&doc===null&&!page?'جارٍ البحث…':'جارٍ التحميل…'}</p>${out.hasChildNodes()?'':card.repeat(3)}</div>`);
   let view;
   try{
     const meta=await get('meta');
@@ -156,6 +159,7 @@ async function show({scroll=0}={}){
 
   const draw=()=>{
     if(id!==run)return;
+    $('.loader')?.remove();
     const leaving=current.doc;current=view;
     document.title=(view.title?view.title+' · ':'')+'مُفسِّر';
     document.body.classList.toggle('home',!!view.home);
