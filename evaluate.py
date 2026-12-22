@@ -54,6 +54,10 @@ def evaluate(engine, qrels, model, k=K, verbose=False):
                average_precision(ranked, rel), reciprocal_rank(ranked, rel))
         rows.append(row)
         if verbose:
+            # precision and recall over everything the engine returned (no cut-off)
+            hits = len(rel & set(ranked))
+            print(f"{q[:34]:34} retrieved={len(ranked):5} precision={hits / len(ranked) if ranked else 0:.3f} "
+                  f"recall={hits / len(rel) if rel else 0:.3f}")
             print(f"{q[:34]:34} P@{k}={row[1]:.2f} R@{k}={row[2]:.2f} AP={row[3]:.2f} RR={row[4]:.2f}")
     n = len(rows)
     return {"P@k": sum(r[1] for r in rows) / n, "R@k": sum(r[2] for r in rows) / n,
@@ -61,6 +65,7 @@ def evaluate(engine, qrels, model, k=K, verbose=False):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Arabic on Windows consoles
     args = sys.argv[1:]
     default = "documents.json" if os.path.exists("documents.json") else "documents"
     source = args[0] if args else default

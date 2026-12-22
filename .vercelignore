@@ -1,3 +1,5 @@
 data/
+documents.json
+chroma_db/
 *.py
 __pycache__/

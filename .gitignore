@@ -1,3 +1,5 @@
 data/
+documents.json
+chroma_db/
 __pycache__/
 .vercel/

@@ -9,6 +9,29 @@
 
 لا يحتاج إلى أي مكتبات. لا تفتح `index.html` مباشرة من الجهاز، فالمتصفح يمنع تحميل الفهرس بهذه الطريقة.
 
+## The 10 project steps
+
+| Step | Where |
+|---|---|
+| 1. Gather documents (100+ pages) | `crawl.py` -> `documents.json`; HTML crawling with BeautifulSoup: `crawl_shamela.py` |
+| 2. Preprocess | `engine.py`: `normalize_arabic`, `Preprocessor` |
+| 3. Inverted index | `engine.py`: `_build_index`; view it with `export_index.py` |
+| 4. TF-IDF vectors | `engine.py`: `_build_doc_vectors` |
+| 5. Process the query | `engine.py`: `search` |
+| 6. Similarity | `engine.py`: cosine in `search`, BM25 in `search_bm25` (bonus) |
+| 7. Rank | `engine.py`: the sort at the end of `search` |
+| 8. Top X results | the website; `search.py` in the terminal |
+| 9. Evaluate | `evaluate.py` + `qrels.json` |
+| 10. Optimize | `evaluate.py` compares 8 settings |
+
+The website runs the same formulas in JavaScript (`public/app.js`) on the index built by `build_index.py`.
+
+    pip install -r requirements.txt
+    python crawl.py
+    python search.py "بر الوالدين" 5
+    python export_index.py
+    python evaluate.py
+
 ## الملفات
 
 - `engine.py`: المعالجة، الفهرس المعكوس، TF-IDF، البحث المنطقي، cosine و BM25
