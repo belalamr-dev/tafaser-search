@@ -1,4 +1,8 @@
 {
+  "type": "module",
+  "dependencies": {
+    "ignore": "^7.0.5"
+  },
   "scripts": {
     "map": "node scripts/map.js",
     "commit": "node scripts/commit.js",

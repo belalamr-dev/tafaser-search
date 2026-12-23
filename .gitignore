@@ -3,4 +3,5 @@ documents.json
 chroma_db/
 __pycache__/
 .vercel/
+node_modules/
 tafaser-search.zip
