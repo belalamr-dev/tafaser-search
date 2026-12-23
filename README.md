@@ -31,6 +31,7 @@ The website runs the same formulas in JavaScript (`public/app.js`) on the index 
     python search.py "بر الوالدين" 5
     python export_index.py
     python evaluate.py
+    npm run zip
 
 ## الملفات
 

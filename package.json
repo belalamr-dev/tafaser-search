@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "map": "node scripts/map.js",
+    "commit": "node scripts/commit.js",
+    "zip": "node scripts/map.js && node scripts/commit.js && git archive --format=zip --output=tafaser-search.zip HEAD && echo tafaser-search.zip is ready",
+    "release": "node scripts/release.js"
+  }
+}
